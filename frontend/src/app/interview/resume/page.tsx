@@ -329,7 +329,10 @@ export default function ResumeInterviewPage() {
           // Don't show "LISTENING:" in chat - only set phase
           setPhaseStatus('Listening...');
         } else if (msg.type === 'transcribed') {
-          // Don't show "TRANSCRIBED:" in chat - only set answer
+          // Show user's transcript in chat
+          if (msg.transcript) {
+            addLog('You: ' + msg.transcript);
+          }
           setAnswer(msg.transcript || '');
           setPhaseStatus('');
         } else if (msg.type === 'no_speech') {
